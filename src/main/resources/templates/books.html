@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reading Platform</title>
+</head>
+<body>
+    <h1>Free Books</h1>
+    <ul>
+        <li th:each="book : ${books}">
+            <a th:href="${book.url}" th:text="${book.title}"
+               target="_blank" rel="noopener">Title</a>
+            by <span th:text="${book.author}">Author</span>
+        </li>
+    </ul>
+</body>
+</html>
