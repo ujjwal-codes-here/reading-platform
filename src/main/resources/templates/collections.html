@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>My Collections</title></head>
+<body>
+  <h1>My Collections</h1>
+  <p><a href="/">All books</a> | <a href="/collections/new">New collection</a></p>
+  <p th:if="${#lists.isEmpty(collections)}">No collections yet.</p>
+  <ul>
+    <li th:each="c : ${collections}">
+      <strong th:text="${c.name}">Name</strong>
+      <span th:text="${c.description}"></span>
+    </li>
+  </ul>
+</body>
+</html>
