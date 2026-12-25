@@ -7,7 +7,7 @@
   <p th:if="${#lists.isEmpty(collections)}">No collections yet.</p>
   <ul>
     <li th:each="c : ${collections}">
-      <strong th:text="${c.name}">Name</strong>
+      <a th:href="@{/collections/{id}(id=${c.id})}" th:text="${c.name}">Name</a>
       <span th:text="${c.description}"></span>
     </li>
   </ul>

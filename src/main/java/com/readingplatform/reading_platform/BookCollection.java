@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "collections")
+@Table(name = "collections",   uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "name"}))
 public class BookCollection {
     
     @Id
