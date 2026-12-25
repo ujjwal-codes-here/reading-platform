@@ -5,5 +5,22 @@
   <p><a href="/collections">Back to my collections</a></p>
   <h1 th:text="${collection.name}">Name</h1>
   <p th:text="${collection.description}">Description</p>
+
+  <h2>Books</h2>
+  <p th:if="${#lists.isEmpty(collection.items)}">No books yet.</p>
+  <ul>
+    <li th:each="item : ${collection.items}">
+      <a th:href="${item.book.url}" target="_blank" th:text="${item.book.title}">Title</a>
+      by <span th:text="${item.book.author}">Author</span>
+    </li>
+  </ul>
+
+  <h2>Add a book</h2>
+  <form th:action="@{/collections/{id}/books(id=${collection.id})}" method="post">
+    <select name="bookId">
+      <option th:each="b : ${allBooks}" th:value="${b.id}" th:text="${b.title}">Book</option>
+    </select>
+    <button type="submit">Add</button>
+  </form>
 </body>
 </html>

@@ -1,11 +1,12 @@
 package com.readingplatform.reading_platform;
 
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 @Controller
@@ -13,11 +14,14 @@ public class CollectionController {
 
     private final BookCollectionRepository collectionRepository;
     private final UserRepository userRepository;
+    private final BookRepository bookRepository;
 
     public CollectionController(BookCollectionRepository collectionRepository,
-                                UserRepository userRepository) {
+                                UserRepository userRepository,
+                                BookRepository bookRepository) {
         this.collectionRepository = collectionRepository;
         this.userRepository = userRepository;
+        this.bookRepository = bookRepository;
     }
 
     @GetMapping("/collections")
@@ -32,8 +36,6 @@ public class CollectionController {
         return "collection-form";
     }
 
-    @GetMapping("/collections/{id}")
-   
     @PostMapping("/collections")
     public String create(@Valid @ModelAttribute("form") CollectionForm form,
                          BindingResult result) {
@@ -53,18 +55,38 @@ public class CollectionController {
         return "redirect:/collections";
     }
 
-     public String detail(@PathVariable Long id, Model model) {
+    @GetMapping("/collections/{id}")
+    public String detail(@PathVariable Long id, Model model) {
         BookCollection collection = collectionRepository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
         if (!collection.getOwner().getId().equals(currentUser().getId())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
 
         model.addAttribute("collection", collection);
+        model.addAttribute("allBooks", bookRepository.findAll());
         return "collection-detail";
     }
 
+    @PostMapping("/collections/{id}/books")
+    @Transactional
+    public String addBook(@PathVariable Long id, @RequestParam Long bookId) {
+        BookCollection collection = collectionRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        if (!collection.getOwner().getId().equals(currentUser().getId())) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        Book book = bookRepository.findById(bookId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        if (!collection.containsBook(book)) {
+            collection.addBook(book);
+        }
+        return "redirect:/collections/" + id;
+    }
 
     private User currentUser() {
         return userRepository.findByUsername("Ujjwal").orElseThrow();

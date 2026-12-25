@@ -31,11 +31,17 @@ public class BookCollection {
 
     public void addBook(Book book) {
         CollectionBook cb = new CollectionBook();
+        cb.setId(new CollectionBookId(this.getId(), book.getId()));
         cb.setCollection(this);
         cb.setBook(book);
         items.add(cb);
-
     }
+
+    public boolean containsBook(Book book) {
+        return items.stream().anyMatch(i -> i.getBook().getId().equals(book.getId()));
+    }
+
+    
     public List<CollectionBook> getItems() {
         return items;
     }
