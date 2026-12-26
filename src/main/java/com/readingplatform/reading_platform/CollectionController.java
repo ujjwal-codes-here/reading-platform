@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 @Controller
 public class CollectionController {
@@ -106,6 +107,7 @@ public class CollectionController {
     }
 
     private User currentUser() {
-        return userRepository.findByUsername("Ujjwal").orElseThrow();
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        return userRepository.findByUsername(username).orElseThrow();
     }
 }

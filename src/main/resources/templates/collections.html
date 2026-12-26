@@ -11,5 +11,8 @@
       <span th:text="${c.description}"></span>
     </li>
   </ul>
+  <form th:action="@{/logout}" method="post">
+    <button type="submit">Log out</button>
+  </form>
 </body>
 </html>

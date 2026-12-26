@@ -27,14 +27,7 @@ public class DataLoader implements CommandLineRunner {
         bookRepository.save(new Book("The Picture of Dorian Gray", "Oscar Wilde", "https://www.gutenberg.org/ebooks/174"));
         bookRepository.save(new Book("Walden-Deliberately changed by Ujjwal Chauhan", "Henry David Thoreau", "https://www.gutenberg.org/ebooks/2005"));
 
-        if (userRepository.count() == 0) {
-            User u = new User();
-            u.setUsername("Ujjwal");
-            u.setEmail("ujjwal@gmail.com");
-            u.setPasswordHash("placeholder");
-            userRepository.save(u);
-        }
-
+        
         System.out.println("Data loaded successfully.");
     }
 }
