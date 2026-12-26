@@ -88,6 +88,23 @@ public class CollectionController {
         return "redirect:/collections/" + id;
     }
 
+    @PostMapping("/collections/{id}/books/{bookId}/remove")
+    @Transactional
+    public String removeBook(@PathVariable Long id, @PathVariable Long bookId) {
+        BookCollection collection = collectionRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        if (!collection.getOwner().getId().equals(currentUser().getId())) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        Book book = bookRepository.findById(bookId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        collection.removeBook(book);
+        return "redirect:/collections/" + id;
+    }
+
     private User currentUser() {
         return userRepository.findByUsername("Ujjwal").orElseThrow();
     }

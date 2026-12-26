@@ -12,6 +12,10 @@
     <li th:each="item : ${collection.items}">
       <a th:href="${item.book.url}" target="_blank" th:text="${item.book.title}">Title</a>
       by <span th:text="${item.book.author}">Author</span>
+      <form th:action="@{/collections/{id}/books/{bookId}/remove(id=${collection.id},bookId=${item.book.id})}"
+          method="post" style="display:inline">
+        <button type="submit">Remove</button>
+      </form>
     </li>
   </ul>
 

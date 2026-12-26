@@ -41,6 +41,9 @@ public class BookCollection {
         return items.stream().anyMatch(i -> i.getBook().getId().equals(book.getId()));
     }
 
+    public void removeBook(Book book) {
+        items.removeIf(i -> i.getBook().getId().equals(book.getId()));
+    }
     
     public List<CollectionBook> getItems() {
         return items;
